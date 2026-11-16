@@ -8,14 +8,14 @@ export default function Trailer({ en = false }: { en?: boolean }) {
       {playing ? (
         <video
           aria-label={en ? 'SIERRA — official trailer' : 'SIERRA — tráiler oficial'}
-          src="/media/sierra-trailer-v06-20261110.mp4"
+          src="/media/sierra-trailer-v07-20261116.mp4"
           controls
           autoPlay
           playsInline
           preload="metadata"
-          poster="/editorial/noche-cabras.webp"
+          poster="/editorial/poster-horizontal-16x9.webp"
         >
-          <a href="/media/sierra-trailer-v06-20261110.mp4">{en ? 'Open the trailer' : 'Abrir el tráiler'}</a>
+          <a href="/media/sierra-trailer-v07-20261116.mp4">{en ? 'Open the trailer' : 'Abrir el tráiler'}</a>
         </video>
       ) : (
         <button
@@ -28,15 +28,15 @@ export default function Trailer({ en = false }: { en?: boolean }) {
           }
         >
           <img
-            src="/editorial/noche-cabras.webp"
-            alt="Las cabras en la noche serrana"
+            src="/editorial/poster-horizontal-16x9.webp"
+            alt={en ? "SIERRA poster: Rosalía, Ladislao Reyes and Margarita over the sierra" : "Póster de SIERRA: Rosalía, Ladislao Reyes y Margarita sobre la sierra"}
             loading="lazy"
           />
           <span className="play-circle" aria-hidden="true">
             <Icon name="play" />
           </span>
           <span className="trailer-label">
-            {en ? "Play trailer · 3:15" : "Reproducir tráiler · 3:15"}
+            {en ? "Play trailer · 3:25" : "Reproducir tráiler · 3:25"}
           </span>
         </button>
       )}
