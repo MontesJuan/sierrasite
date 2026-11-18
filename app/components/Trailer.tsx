@@ -8,14 +8,14 @@ export default function Trailer({ en = false }: { en?: boolean }) {
       {playing ? (
         <video
           aria-label={en ? 'SIERRA — official trailer' : 'SIERRA — tráiler oficial'}
-          src="/media/sierra-trailer-v07-20261116.mp4"
+          src="/media/sierra-trailer-v10-20261118.mp4"
           controls
           autoPlay
           playsInline
           preload="metadata"
           poster="/editorial/poster-horizontal-16x9.webp"
         >
-          <a href="/media/sierra-trailer-v07-20261116.mp4">{en ? 'Open the trailer' : 'Abrir el tráiler'}</a>
+          <a href="/media/sierra-trailer-v10-20261118.mp4">{en ? 'Open the trailer' : 'Abrir el tráiler'}</a>
         </video>
       ) : (
         <button
@@ -36,7 +36,7 @@ export default function Trailer({ en = false }: { en?: boolean }) {
             <Icon name="play" />
           </span>
           <span className="trailer-label">
-            {en ? "Play trailer · 3:25" : "Reproducir tráiler · 3:25"}
+            {en ? "Play trailer · 3:24" : "Reproducir tráiler · 3:24"}
           </span>
         </button>
       )}
