@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-top">
-        <img src="/editorial/logo.webp" alt="SIERRA" width="160" height="45" />
+        <img src="/editorial/logo-piedra.webp" alt="SIERRA" width="160" height="45" />
         <p>
           Un documental de Juan F. Montes
           <br />
@@ -17,6 +17,13 @@ export default function Footer() {
         >
           @sierra.docu <Icon name="arrow" />
         </a>
+      </div>
+      <div className="footer-thanks">
+        <span>Agradecimiento</span>
+        <a href="https://nielsenexpediciones.com.ar" target="_blank" rel="noreferrer">
+          <img src="/editorial/nielsen-piedra.png" alt="Nielsen Logística y Expediciones" width="151" height="36" />
+        </a>
+        <p>A Nielsen Expediciones, que nos llevó a una de las últimas expediciones a la sierra.</p>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} SIERRA</span>

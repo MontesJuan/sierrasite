@@ -294,7 +294,7 @@ function Home({ en = false }: { en?: boolean }) {
         />
         <div className="hero-title">
           <h1>
-            <img src={A + "logo.webp"} alt="SIERRA" />
+            <img src={A + "logo-piedra.webp"} alt="SIERRA" />
           </h1>
         </div>
         <div className="hero-foot">

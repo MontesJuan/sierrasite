@@ -135,7 +135,7 @@ img {
   position: relative;
   background: #25271f;
   aspect-ratio: 16/9;
-  color: #fff9ea;
+  color: var(--paper);
   isolation: isolate;
   max-height: 1000px;
 }
@@ -210,7 +210,7 @@ img {
   text-decoration: none;
 }
 .button-light {
-  border-color: #f8edda;
+  border-color: var(--paper);
   background: rgba(28, 30, 22, 0.18);
 }
 .button-light:hover {
@@ -377,7 +377,7 @@ img {
   padding: 0;
   width: 100%;
   height: 100%;
-  color: #fff;
+  color: var(--paper);
   position: relative;
 }
 .trailer-player button > img {
@@ -393,7 +393,7 @@ img {
   transform: translate(-50%, -50%);
   width: 88px;
   height: 88px;
-  border: 1px solid #fff;
+  border: 1px solid var(--paper);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -421,7 +421,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 30px;
-  background: #dcd0ba;
+  background: var(--paper);
   padding-top: 50px;
   padding-bottom: 50px;
 }
@@ -489,13 +489,13 @@ img {
   font-size: 12px;
 }
 .footer-bottom {
-  border-top: 1px solid #ffffff35;
+  border-top: 1px solid #c4c5c135;
   padding-top: 24px;
   display: flex;
   justify-content: space-between;
   gap: 18px;
   font-size: 10px;
-  color: #d7cdb8;
+  color: var(--paper);
 }
 .page-wrap {
   padding-top: 70px;
@@ -568,9 +568,9 @@ img {
   right: 15px;
   width: 40px;
   height: 40px;
-  border: 1px solid white;
+  border: 1px solid var(--paper);
   background: #2228;
-  color: white;
+  color: var(--paper);
   display: grid;
   place-items: center;
   font-size: 22px;
@@ -645,8 +645,8 @@ img {
   bottom: 22px;
   right: 24px;
   background: var(--olive);
-  color: #fff9ea;
-  border: 1px solid #dcd0ba;
+  color: var(--paper);
+  border: 1px solid var(--paper);
   padding: 12px 19px;
   z-index: 35;
   font-size: 12px;
@@ -743,7 +743,7 @@ img {
 .chat-form button {
   border: 0;
   background: var(--olive);
-  color: white;
+  color: var(--paper);
   min-width: 44px;
 }
 .chat-privacy {
@@ -1253,3 +1253,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .footer-bottom{gap:20px}
  .chat-dialog{max-width:calc(100vw - 24px)}
 }
+
+/* agradecimiento (Nielsen) y regla de Juan del 21/11: nada en blanco puro; lo más claro es Piedra (--paper) */
+.footer-thanks{display:flex;align-items:center;flex-wrap:wrap;gap:14px 28px;padding:28px 0;border-top:1px solid #c4c5c135;color:var(--paper)}
+.footer-thanks>span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.footer-thanks img{display:block;width:151px;height:auto}
+.footer-thanks p{margin:0;font-size:13px;max-width:52ch;color:var(--paper)}
+.menu-toggle{background:transparent}
