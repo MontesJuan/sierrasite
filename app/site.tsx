@@ -229,7 +229,7 @@ function Territory({ en = false }: { en?: boolean }) {
     </section>
   );
 }
-function Contact({ en = false }: { en?: boolean }) {
+export function Contact({ en = false }: { en?: boolean }) {
   return (
     <section className="contact section" id="contacto">
       <img

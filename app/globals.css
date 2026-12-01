@@ -1260,3 +1260,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .footer-thanks img{display:block;width:151px;height:auto}
 .footer-thanks p{margin:0;font-size:13px;max-width:52ch;color:var(--paper)}
 .menu-toggle{background:transparent}
+
+/* pack de distribución (/pack, página sin enlazar) */
+.pack-block{border-top:1px solid var(--line);margin-top:88px;padding-top:28px}
+.pack-block>h2{font-size:clamp(2.2rem,4.5vw,3.6rem);margin-bottom:28px}
+.pack-block>p{max-width:64ch;margin-bottom:18px}
+.pack-block>p a{text-decoration:underline}
+.pack-block .download-list{max-width:760px}
+.pack-steps{display:grid;grid-template-columns:1fr 1fr;gap:0 70px;margin:40px 0 28px}
+.pack-steps>div{padding:22px 0;border-top:1px solid var(--line)}
+.pack-steps h3{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1.5}
+.pack-steps p,.pack-steps ul{margin:8px 0 0;font-size:14px}
+.pack-steps ul{padding-left:18px}
+.pack-block>.pack-note{font-size:12px;max-width:78ch}
+@media(max-width:760px){.pack-steps{grid-template-columns:1fr}.pack-block{margin-top:56px}}
