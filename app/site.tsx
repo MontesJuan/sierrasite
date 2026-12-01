@@ -406,7 +406,7 @@ function Press({ en = false }: { en?: boolean }) {
           </p>
           <ul className="download-list">
             <li>
-              <a download href="/prensa/SIERRA-Dossier-16x9-v005.pdf">
+              <a download href="/prensa/SIERRA-Dossier-16x9-v006.pdf">
                 Dossier PDF · 16:9{" "}
                 <span>
                   <Icon name="download" />

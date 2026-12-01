@@ -222,7 +222,15 @@ export default function PackPage() {
         <h2>Materiales.</h2>
         <ul className="download-list">
           <li>
-            <a download href="/prensa/SIERRA-Dossier-16x9-v005.pdf">
+            <a download href="/prensa/SIERRA-Propuesta-Cine-y-Escuelas-v01.pdf">
+              Propuesta educativa para salas · PDF{" "}
+              <span>
+                <Icon name="download" />
+              </span>
+            </a>
+          </li>
+          <li>
+            <a download href="/prensa/SIERRA-Dossier-16x9-v006.pdf">
               Dossier de prensa · PDF{" "}
               <span>
                 <Icon name="download" />
