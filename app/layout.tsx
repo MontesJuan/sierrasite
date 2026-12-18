@@ -1,9 +1,11 @@
 import "./globals.css";
 import "./tienda/store.css";
+import "./universo.css";
 import {CartProvider} from "./components/CartProvider";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import ChatBot from "./components/ChatBot";
+import Revelar from "./components/Revelar";
 export default function RootLayout({
   children,
 }: {
@@ -18,6 +20,7 @@ export default function RootLayout({
         <main id="contenido">{children}</main>
         <Footer />
         <ChatBot />
+        <Revelar />
         </CartProvider>
       </body>
     </html>

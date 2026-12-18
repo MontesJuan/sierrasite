@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "../components/Icon";
-import Trailer from "../components/Trailer";
+import Trailer, { TRAILER_SRC } from "../components/Trailer";
 import { Contact } from "../site";
 
 // Página sin enlazar: no va al menú ni al sitemap; se comparte por enlace.
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 // Copia de revisión vigente (NV v13). Al cambiar de corte, se reemplaza el archivo en este mismo enlace.
 const PELICULA =
   "https://drive.google.com/file/d/1oKwER_O2wyl2GiC53wUeUbgapmD0nRAT/view";
-const TRAILER = "/media/sierra-trailer-v21-20261128.mp4";
+const AVANCE_LARGO = "/media/sierra-trailer-v21-20261128.mp4";
 
 const cines: [string, string][] = [
   [
@@ -83,12 +83,12 @@ export default function PackPage() {
         una escuela rural. Mientras sus palabras buscan convertirse en libro,
         la apertura de un camino transforma la vida de la comunidad.
       </p>
-      <div className="press-layout">
+      <div className="press-layout press-afiche">
         <img
-          src="/editorial/poster-horizontal-16x9.webp"
-          alt="Póster de SIERRA: Rosalía, Ladislao Reyes y Margarita sobre la sierra"
-          width="1920"
-          height="1080"
+          src="/prensa/SIERRA-Afiche-v09.jpg"
+          alt="Afiche oficial de SIERRA: Ladislao Reyes, Rosalía y Margarita sobre la sierra"
+          width="2400"
+          height="3600"
         />
         <div>
           <h2>Todo, en un solo lugar.</h2>
@@ -107,7 +107,7 @@ export default function PackPage() {
             </li>
             <li>
               <a href="#trailer">
-                Tráiler · 4:15{" "}
+                Tráiler oficial · 2:30{" "}
                 <span>
                   <Icon name="play" />
                 </span>
@@ -238,16 +238,24 @@ export default function PackPage() {
             </a>
           </li>
           <li>
-            <a download href="/prensa/SIERRA-Afiche-16x9.jpg">
-              Afiche horizontal · JPG{" "}
+            <a download href="/prensa/SIERRA-Afiche-v09.jpg">
+              Afiche oficial · JPG{" "}
               <span>
                 <Icon name="download" />
               </span>
             </a>
           </li>
           <li>
-            <a download href={TRAILER}>
-              Tráiler · MP4{" "}
+            <a download href={TRAILER_SRC}>
+              Tráiler oficial · 2:30 · MP4{" "}
+              <span>
+                <Icon name="download" />
+              </span>
+            </a>
+          </li>
+          <li>
+            <a download href={AVANCE_LARGO}>
+              Avance largo · 4:15 · MP4{" "}
               <span>
                 <Icon name="download" />
               </span>

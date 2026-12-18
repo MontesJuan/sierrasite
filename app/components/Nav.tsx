@@ -8,13 +8,14 @@ export default function Nav() {
   const {count}=useCart();
   const path = usePathname() || "/";
   const en = path.startsWith("/en");
+  const home = path === "/" || path === "/en";
   const [open, setOpen] = useState(false);
   return (
     <>
       <a className="skip-link" href="#contenido">
         {en ? "Skip to content" : "Saltar al contenido"}
       </a>
-      <header className="header">
+      <header className={home ? "header header-sobre" : "header"}>
         <Link
           href={en ? "/en" : "/"}
           aria-label="SIERRA — inicio"

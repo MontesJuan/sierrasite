@@ -1,0 +1,121 @@
+{
+ "fondo": {
+  "src": "/portada/fondo.webp",
+  "x": 0,
+  "y": 0,
+  "w": 1,
+  "h": 1,
+  "px": [
+   2048,
+   3072
+  ],
+  "bytes": 215286,
+  "sha256": "526a3f7f1325a146b1f90b46adbe74eadc2f70012fa91c6b4ca240ce7fb22d98"
+ },
+ "ladislao": {
+  "src": "/portada/ladislao.webp",
+  "x": 0.22187,
+  "y": 0.01958,
+  "w": 0.77812,
+  "h": 0.42,
+  "px": [
+   1245,
+   1008
+  ],
+  "bytes": 119062,
+  "sha256": "9b2f29cf30213a0164bf6c35bd3bda3de0fa4195d61310c5405a44605d5cb07e"
+ },
+ "rosalia": {
+  "src": "/portada/rosalia.webp",
+  "x": 0.00187,
+  "y": 0.185,
+  "w": 0.4275,
+  "h": 0.37875,
+  "px": [
+   684,
+   909
+  ],
+  "bytes": 71880,
+  "sha256": "ae47216af8c0dce269cf9b1f5dfdaca88df6e2eab8997fddf0cc4039b0248c82"
+ },
+ "margarita": {
+  "src": "/portada/margarita.webp",
+  "x": 0.50687,
+  "y": 0.31958,
+  "w": 0.49312,
+  "h": 0.39167,
+  "px": [
+   789,
+   940
+  ],
+  "bytes": 74782,
+  "sha256": "a74d5597ab84da4b2132a37dc9e9ff16f7bec2bfb9608174becd14a911c733f2"
+ },
+ "escuela": {
+  "src": "/portada/escuela.webp",
+  "x": 0.005,
+  "y": 0.5425,
+  "w": 0.57,
+  "h": 0.21,
+  "px": [
+   912,
+   504
+  ],
+  "bytes": 70316,
+  "sha256": "bbcce0314dd3b8338fbcbb4d97bf9b79b5cf40d6917b8f4adc0b0f1b6e93089f"
+ },
+ "arrieros": {
+  "src": "/portada/arrieros.webp",
+  "x": 0.51,
+  "y": 0.59417,
+  "w": 0.285,
+  "h": 0.16,
+  "px": [
+   456,
+   384
+  ],
+  "bytes": 40806,
+  "sha256": "786b113036cc2496964c3f628636083b1a835f2b23fdb3e0ad559f70f914f9ad"
+ },
+ "luz": {
+  "src": "/portada/luz.webp",
+  "x": 0,
+  "y": 0,
+  "w": 1,
+  "h": 1,
+  "px": [
+   512,
+   768
+  ],
+  "bytes": 23134,
+  "sha256": "d1e54dc471ef6e0726a0e796e7f16abd14bdb90b1505c3a5157711eada58e77a"
+ },
+ "titulo": {
+  "src": "/portada/titulo.webp",
+  "x": 0.13875,
+  "y": 0.75542,
+  "w": 0.7225,
+  "h": 0.11792,
+  "px": [
+   1156,
+   283
+  ],
+  "bytes": 41260,
+  "sha256": "3e78e7e48a973a0a69ed1297646f94b1aa4d50bbbe33a7edada35d354054d241"
+ },
+ "creditos": {
+  "src": "/portada/creditos.webp",
+  "x": 0.20563,
+  "y": 0.895,
+  "w": 0.58875,
+  "h": 0.09625,
+  "px": [
+   942,
+   231
+  ],
+  "bytes": 43024,
+  "sha256": "b180d96bb6bfeefc795333db415782dcfc182691712f80a338341b690e0df975"
+ },
+ "_procedencia": "Capas del afiche oficial SIERRA v09 (18/12/2026), separadas del maestro SVG sin redibujar. Rostros, escuela y llegada: fotogramas de SIERRA. Fondo: placa compuesta del afiche (ver Procedencia.md de v09). Título, firma, créditos y logos: gráfica de la v08.",
+ "_maestro_sha256": "ced59e1c162337e6a4a6495d123fdc29a13dabe81c39c2b91224f6345d66b3db"
+}

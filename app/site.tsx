@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Trailer from "./components/Trailer";
 import Gallery from "./components/Gallery";
+import Universo from "./components/Universo";
 
 export const ROUTES = [
   "/",
@@ -53,7 +54,7 @@ export function metadataFor(path: string): Metadata {
       url: base + path,
       type: "website",
       images: [
-        { url: "/prensa/SIERRA-Afiche-16x9.jpg", width: 3840, height: 2160 },
+        { url: "/og-v09.jpg", width: 1200, height: 630 },
       ],
     },
     twitter: { card: "summary_large_image" },
@@ -72,7 +73,7 @@ function Film({ en = false }: { en?: boolean }) {
   return (
     <section className="film section" id="pelicula">
       <div className="film-intro">
-        <h2>
+        <h2 data-reveal>
           {en ? (
             <>
               Where the mountain
@@ -87,7 +88,7 @@ function Film({ en = false }: { en?: boolean }) {
             </>
           )}
         </h2>
-        <div className="synopsis">
+        <div className="synopsis" data-reveal>
           <p>
             {en
               ? "Reyes lives in the mountains. He is a herdsman and a poet. Between the animals, the paths and his notebooks, he records a world that is changing."
@@ -106,7 +107,18 @@ function Film({ en = false }: { en?: boolean }) {
           </Link>
         </div>
       </div>
-      <figure className="wide-image">
+      <blockquote className="verso" data-reveal>
+        <p>Te dejo esta noche</p>
+        <p>mil besos en la almohada</p>
+        <p>y mis canciones debajo de la cama.</p>
+        {en && (
+          <span className="verso-traduccion">
+            Tonight I leave you a thousand kisses on the pillow and my songs beneath the bed.
+          </span>
+        )}
+        <cite>{en ? "From the notebooks of Ladislao Reyes" : "De los cuadernos de Ladislao Reyes"}</cite>
+      </blockquote>
+      <figure className="wide-image" data-reveal>
         <img
           src={A + "reyes-escribe.webp"}
           alt="Reyes escribe en su cuaderno"
@@ -126,7 +138,8 @@ function Film({ en = false }: { en?: boolean }) {
 function People({ en = false }: { en?: boolean }) {
   return (
     <section className="people section" id="voces">
-      <div className="people-heading">
+      <img className="montana-trazo" data-reveal src={A + "montana-trazo.webp"} alt="" aria-hidden="true" width="1188" height="178" loading="lazy" />
+      <div className="people-heading" data-reveal>
         <h2>
           {en ? (
             <>
@@ -171,8 +184,8 @@ function People({ en = false }: { en?: boolean }) {
               ? "Hands that weave a way of life."
               : "Las manos que tejen una forma de vivir.",
           ],
-        ].map(([img, name, caption]) => (
-          <figure key={name}>
+        ].map(([img, name, caption], i) => (
+          <figure key={name} data-reveal style={{ transitionDelay: i * 0.15 + "s" }}>
             <img
               src={A + img + ".webp"}
               alt={
@@ -198,7 +211,7 @@ function People({ en = false }: { en?: boolean }) {
 }
 function Territory({ en = false }: { en?: boolean }) {
   return (
-    <section className="territory">
+    <section className="territory" data-reveal>
       <img
         src={A + "canon-arrieros.webp"}
         alt="Arrieros cruzando el cañón serrano"
@@ -278,44 +291,31 @@ export function Contact({ en = false }: { en?: boolean }) {
   );
 }
 function Home({ en = false }: { en?: boolean }) {
+  const lugares = "Sierra de Elizondo · Vallecito · Valle Fértil · San Juan · Argentina · ";
   return (
     <>
-      <section
-        className="hero"
-        aria-label="SIERRA, un documental de Juan F. Montes"
-      >
-        <img
-          className="hero-art"
-          src={A + "portada-16x9.webp"}
-          alt="Afiche de SIERRA: Rosalía y Reyes, la escuela y los arrieros en la montaña al atardecer"
-          fetchPriority="high"
-          width="1672"
-          height="941"
-        />
-        <div className="hero-title">
-          <h1>
-            <img src={A + "logo-piedra.webp"} alt="SIERRA" />
-          </h1>
+      <Universo en={en} />
+      <section className="cine" id="trailer" aria-labelledby="cine-titulo">
+        <div className="cine-head" data-reveal>
+          <span className="rotulo">{en ? "Official trailer · 2:30" : "Tráiler oficial · 2:30"}</span>
+          <h2 id="cine-titulo">
+            {en ? <>Enter <em>SIERRA.</em></> : <>Entrar en <em>SIERRA.</em></>}
+          </h2>
         </div>
-        <div className="hero-foot">
-          <span>
-            {en
-              ? "A film born in the mountains"
-              : "Una película nacida en la montaña"}
-          </span>
-          <a href="#trailer" className="button button-light">
-            <span aria-hidden="true">
-              <Icon name="play" />
-            </span>{" "}
-            {en ? "Watch trailer" : "Ver tráiler"}
-          </a>
+        <div className="cine-pantalla" data-reveal>
+          <Trailer en={en} />
         </div>
       </section>
-      <section className="store-invitation section"><div><h2>{en ? "Take SIERRA with you." : "La sierra, puesta."}</h2><p>{en ? "Oversized tees, three books and the original film poster. Shipped from San Juan across Argentina." : "Remeras oversize, tres libros y el afiche original de la película. Desde San Juan, a toda Argentina."}</p></div><Link href="/tienda" className="button">{en ? "Explore the shop" : "Explorar la tienda"} <Icon name="arrow" /></Link></section>
+      <div className="lugares" aria-hidden="true">
+        <div className="lugares-pista">
+          <span>{lugares}</span>
+          <span>{lugares}</span>
+        </div>
+      </div>
       <Film en={en} />
       <People en={en} />
       <Territory en={en} />
-      <section className="game-invitation section" aria-labelledby="game-title">
+      <section className="game-invitation section" aria-labelledby="game-title" data-reveal>
         <div>
           <h2 id="game-title">
             {en ? "A story you can play." : "Una historia para jugar."}
@@ -327,40 +327,35 @@ function Home({ en = false }: { en?: boolean }) {
           </p>
         </div>
         <a className="button" href="/jugar">
-          {en ? "Play the adventure" : "Jugar la aventura"}{" "}
-          <Icon name="arrow" />
+          {en ? "Play the adventure" : "Jugar la aventura"} <Icon name="arrow" />
         </a>
       </section>
-      <section className="trailer section" id="trailer">
-        <h2>
-          {en ? (
-            <>
-              Enter <em>SIERRA.</em>
-            </>
-          ) : (
-            <>
-              Entrar en <em>SIERRA.</em>
-            </>
-          )}
-        </h2>
-        <Trailer en={en} />
+      <section className="store-invitation section" data-reveal>
+        <div>
+          <h2>{en ? "Take SIERRA with you." : "La sierra, puesta."}</h2>
+          <p>
+            {en
+              ? "Oversized tees, three books and the original film poster. Shipped from San Juan across Argentina."
+              : "Remeras oversize, tres libros y el afiche original de la película. Desde San Juan, a toda Argentina."}
+          </p>
+        </div>
+        <Link href="/tienda" className="button">
+          {en ? "Explore the shop" : "Explorar la tienda"} <Icon name="arrow" />
+        </Link>
       </section>
-      <section className="press-band section">
+      <section className="press-band section" data-reveal>
         <div>
           <h2>
-            {en
-              ? "For those who share cinema."
-              : "Para quienes comparten el cine."}
+            {en ? "For those who share cinema." : "Para quienes comparten el cine."}
           </h2>
           <p>
             {en
-              ? "The dossier, poster and images from the film."
-              : "El dossier, el afiche y las imágenes de la película."}
+              ? "The dossier, the official poster and images from the film."
+              : "El dossier, el afiche oficial y las imágenes de la película."}
           </p>
         </div>
         <Link className="button" href={en ? "/en/press" : "/prensa"}>
-          {en ? "Explore press materials" : "Explorar materiales"}{" "}
-          <Icon name="arrow" />
+          {en ? "Explore press materials" : "Explorar materiales"} <Icon name="arrow" />
         </Link>
       </section>
       <Contact en={en} />
@@ -390,19 +385,19 @@ function Press({ en = false }: { en?: boolean }) {
           ? "A closer look at the film, its territory and its people."
           : "Una mirada a la película, su territorio y sus protagonistas."}
       </p>
-      <div className="press-layout">
+      <div className="press-layout press-afiche">
         <img
-          src="/prensa/SIERRA-Afiche-16x9.jpg"
-          alt="Afiche horizontal SIERRA"
-          width="3840"
-          height="2160"
+          src="/prensa/SIERRA-Afiche-v09.jpg"
+          alt={en ? "Official SIERRA poster" : "Afiche oficial de SIERRA"}
+          width="2400"
+          height="3600"
         />
         <div>
           <h2>{en ? "The film, on paper." : "La película, en papel."}</h2>
           <p>
             {en
-              ? "Landscape dossier, poster and selected frames for an editorial introduction to SIERRA."
-              : "Dossier apaisado, afiche y fotogramas seleccionados para acercarse al universo de SIERRA."}
+              ? "Landscape dossier, the official poster and selected frames for an editorial introduction to SIERRA."
+              : "Dossier apaisado, afiche oficial y fotogramas seleccionados para acercarse al universo de SIERRA."}
           </p>
           <ul className="download-list">
             <li>
@@ -414,8 +409,8 @@ function Press({ en = false }: { en?: boolean }) {
               </a>
             </li>
             <li>
-              <a download href="/prensa/SIERRA-Afiche-16x9.jpg">
-                {en ? "Landscape poster" : "Afiche horizontal"} · JPG{" "}
+              <a download href="/prensa/SIERRA-Afiche-v09.jpg">
+                {en ? "Official poster" : "Afiche oficial"} · JPG{" "}
                 <span>
                   <Icon name="download" />
                 </span>
