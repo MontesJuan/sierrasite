@@ -44,9 +44,11 @@ export function renglones(raiz: ParentNode = document) {
       if (m && m[1].split(/\s/).pop()!.length + m[2].length <= 18) ult!.nodeValue = m[1] + NB + m[2];
     }
     // Si algo unido no entra en la pantalla (letra grande en el teléfono), ese bloque vuelve a cortarse normal
-    const W = document.documentElement.clientWidth;
     for (const b of zona.querySelectorAll<HTMLElement>("h1,h2,h3," + BLOQUES)) {
       if (!b.clientWidth || !b.textContent!.includes(NB)) continue;
+      // el borde es el de su hoja (portada-libro: hojas guardadas a los costados) o el de la ventana
+      const c = b.closest<HTMLElement>(".hoja") ?? document.documentElement;
+      const W = c.getBoundingClientRect().left + c.clientWidth;
       let ancho = b.scrollWidth > b.clientWidth + 1;
       for (let x: HTMLElement | null = b; !ancho && x && x !== zona; x = x.parentElement) ancho = x.getBoundingClientRect().right > W + 1;
       if (!ancho) continue;

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Trailer from "./components/Trailer";
 import Gallery from "./components/Gallery";
+import Libro from "./components/Libro";
 import Universo from "./components/Universo";
 
 export const ROUTES = [
@@ -361,19 +362,22 @@ function Home({ en = false }: { en?: boolean }) {
   const lugares = "Sierra de Elizondo · Vallecito · Valle Fértil · San Juan · Argentina · ";
   return (
     <>
-      <Universo en={en} />
-      <Cine en={en} />
-      <div className="lugares" aria-hidden="true">
-        <div className="lugares-pista">
-          <span>{lugares}</span>
-          <span>{lugares}</span>
+      <div className="hoja oscura"><Universo en={en} /></div>
+      <div className="hoja oscura"><Cine en={en} /></div>
+      <div className="hoja">
+        <div className="lugares" aria-hidden="true">
+          <div className="lugares-pista">
+            <span>{lugares}</span>
+            <span>{lugares}</span>
+          </div>
         </div>
+        <Film en={en} />
       </div>
-      <Film en={en} />
-      <People en={en} />
-      <Territory en={en} />
-      <Puertas en={en} />
-      <Contact en={en} />
+      <div className="hoja"><People en={en} /></div>
+      <div className="hoja oscura"><Territory en={en} /></div>
+      <div className="hoja"><Puertas en={en} /></div>
+      <div className="hoja"><Contact en={en} /></div>
+      <Libro en={en} />
     </>
   );
 }

@@ -165,13 +165,16 @@ export default function Universo({ en = false }: { en?: boolean }) {
   const entrar = () => {
     const el = root.current!;
     stage.current!.classList.add("sin-intro");
-    const from = scrollY;
-    const to = scrollY + el.getBoundingClientRect().bottom - innerHeight;
+    const hoja = el.closest<HTMLElement>(".libro .hoja"); // en la portada-libro se baja dentro de la hoja
+    const from = hoja ? hoja.scrollTop : scrollY;
+    const to = from + el.getBoundingClientRect().bottom - innerHeight;
     const t0 = performance.now(), dur = 3200;
     const step = (t: number) => {
       const k = Math.min(1, (t - t0) / dur);
       const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      scrollTo({ top: from + (to - from) * e, behavior: "instant" as ScrollBehavior });
+      const y = from + (to - from) * e;
+      if (hoja) hoja.scrollTop = y;
+      else scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
       if (k < 1) tween.current = requestAnimationFrame(step);
     };
     cancelAnimationFrame(tween.current);

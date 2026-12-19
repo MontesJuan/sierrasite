@@ -13,22 +13,31 @@ export default function Nav() {
   const header = useRef<HTMLElement>(null);
 
   // La barra se esconde al bajar y vuelve al subir; sobre la portada queda transparente.
+  // En la portada-libro se mira la hoja abierta (Libro.tsx), no la ventana.
   useEffect(() => {
     const h = header.current!;
     let last = scrollY;
-    const mirar = () => {
-      const y = scrollY;
+    const mirar = (e?: Event) => {
+      const hoja = document.querySelector<HTMLElement>(".libro .h-actual");
+      const y = hoja ? hoja.scrollTop : scrollY;
       const u = home ? document.querySelector(".universo") : null;
-      h.classList.toggle("header-sobre", !!u && u.getBoundingClientRect().bottom > 80);
+      h.classList.toggle("header-sobre", hoja ? hoja.matches(".oscura,.footer") : !!u && u.getBoundingClientRect().bottom > 80);
       h.classList.toggle("header-solido", y > 4);
-      if (Math.abs(y - last) > 6) {
+      if (e?.type === "sierra:hoja") {
+        h.classList.remove("header-oculto");
+        last = y;
+      } else if (Math.abs(y - last) > 6) {
         h.classList.toggle("header-oculto", y > last && y > 160);
         last = y;
       }
     };
     mirar();
-    addEventListener("scroll", mirar, { passive: true });
-    return () => removeEventListener("scroll", mirar);
+    addEventListener("scroll", mirar, { passive: true, capture: true });
+    addEventListener("sierra:hoja", mirar);
+    return () => {
+      removeEventListener("scroll", mirar, { capture: true });
+      removeEventListener("sierra:hoja", mirar);
+    };
   }, [home]);
 
   useEffect(() => setOpen(false), [path]);
