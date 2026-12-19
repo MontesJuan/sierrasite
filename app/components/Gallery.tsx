@@ -9,15 +9,18 @@ export default function Gallery({
   en?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [selected, setSelected] = useState<string[]>(photos[0]);
+  const [i, setI] = useState(0);
+  const n = photos.length;
+  const ir = (k: number) => setI((k + n) % n);
+  const [file, alt] = photos[i];
   return (
     <>
       <div className="gallery">
-        {photos.map(([file, alt]) => (
-          <figure key={file}>
+        {photos.map(([file, alt], k) => (
+          <figure key={file} data-reveal style={{ transitionDelay: (k % 2) * 0.14 + "s" }}>
             <button
               onClick={() => {
-                setSelected([file, alt]);
+                setI(k);
                 ref.current?.showModal();
               }}
               aria-label={`${en ? "Enlarge" : "Ampliar"}: ${alt}`}
@@ -43,6 +46,10 @@ export default function Gallery({
         onClick={(e) => {
           if (e.target === ref.current) ref.current.close();
         }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") ir(i + 1);
+          if (e.key === "ArrowLeft") ir(i - 1);
+        }}
       >
         <button
           autoFocus
@@ -52,9 +59,15 @@ export default function Gallery({
         >
           <Icon name="close" />
         </button>
-        <img src={"/editorial/" + selected[0] + ".webp"} alt={selected[1]} />
-        <p>{selected[1]}</p>
-        <a download href={"/editorial/" + selected[0] + ".webp"}>
+        <img key={file} src={"/editorial/" + file + ".webp"} alt={alt} />
+        <div className="lightbox-pie">
+          <button className="text-button" onClick={() => ir(i - 1)}>← {en ? "Previous" : "Anterior"}</button>
+          <p aria-live="polite">
+            <span>{i + 1} / {n}</span> {alt}
+          </p>
+          <button className="text-button" onClick={() => ir(i + 1)}>{en ? "Next" : "Siguiente"} →</button>
+        </div>
+        <a download href={"/editorial/" + file + ".webp"}>
           {en ? "Download image" : "Descargar imagen"} <Icon name="download" />
         </a>
       </dialog>

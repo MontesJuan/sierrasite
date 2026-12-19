@@ -18,6 +18,17 @@ export default function Footer() {
           @sierra.docu <Icon name="arrow" />
         </a>
       </div>
+      <nav className="footer-mapa" aria-label="Mapa del sitio">
+        <Link href="/sinopsis">La película</Link>
+        <Link href="/trailer">Tráiler</Link>
+        <Link href="/galeria">Imágenes</Link>
+        <Link href="/equipo">Equipo</Link>
+        <Link href="/prensa">Prensa</Link>
+        <Link href="/tienda">Tienda</Link>
+        <a href="/jugar">Jugar</a>
+        <Link href="/contacto">Contacto</Link>
+        <a className="footer-arriba" href="#contenido">Volver arriba <span aria-hidden="true">↑</span></a>
+      </nav>
       <div className="footer-thanks">
         <span>Agradecimiento</span>
         <a href="https://nielsenexpediciones.com.ar" target="_blank" rel="noreferrer">

@@ -32,7 +32,7 @@ export default function Storefront(){
    </div>
   </section>
   <CatalogAdditions/>
-  <section className="shop-story"><img src="/tienda/chivo-original.webp" alt="Ilustración original del chivo" width="400" height="400"/><div><h2>Un dibujo.<br/>Todo un mundo.</h2><p>Reyes, los animales, la montaña. Las mismas imágenes que forman parte de SIERRA, en una prenda para todos los días.</p><Link className="text-link" href="/sinopsis">Volver a la película <Icon name="arrow"/></Link></div></section>
+  <section className="shop-story" data-reveal><img src="/tienda/chivo-original.webp" alt="Ilustración original del chivo" width="400" height="400"/><div><h2>Un dibujo.<br/>Todo un mundo.</h2><p>Reyes, los animales, la montaña. Las mismas imágenes que forman parte de SIERRA, en una prenda para todos los días.</p><Link className="text-link" href="/sinopsis">Volver a la película <Icon name="arrow"/></Link></div></section>
   <section className="shop-cart-invitation" id="pedido"><div><h2>Tu selección.</h2><p>{count?count+' productos · '+money(total):'Elegí una remera, un libro o un afiche para empezar.'}</p></div><Link className="button solid-button" href="/tienda/carrito">Ver mi carrito ({count}) <Icon name="arrowRight"/></Link></section>
   <section className="shop-help"><h2>De San Juan a tu casa.</h2><p>¿Tenés una consulta sobre talles, envío o tu pedido?</p><a href={'mailto:'+STORE_EMAIL}>{STORE_EMAIL} <Icon name="arrow"/></a><div><Link href="/tienda/condiciones">Compra, cambios y envíos</Link><Link href="/tienda/arrepentimiento">Botón de arrepentimiento</Link></div></section>
  </div>;

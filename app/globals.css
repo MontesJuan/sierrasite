@@ -1233,7 +1233,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .footer{background:var(--ink);color:var(--paper)}
 .footer-bottom{color:var(--paper);flex-wrap:wrap}
 .footer-bottom a{font-size:12px}
-.contact-mail{overflow-wrap:anywhere}
+.contact-mail{overflow-wrap:normal}
 .editorial-note,.gallery-caption{color:var(--ink)}
 .chat-trigger{color:var(--ink);background:transparent;border-color:var(--ink);box-shadow:none}
 .chat-dialog{border:1px solid var(--ink)}

@@ -1,12 +1,14 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { renglones } from "./renglones";
 
 // Marca como "visto" cada [data-reveal] al entrar en pantalla. Sin JavaScript, todo queda visible.
 export default function Revelar() {
   const path = usePathname();
   useEffect(() => {
     document.documentElement.classList.add("js");
+    document.fonts.ready.then(() => renglones());
     const io = new IntersectionObserver(
       (es) =>
         es.forEach((e) => {

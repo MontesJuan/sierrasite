@@ -271,7 +271,7 @@ export function Contact({ en = false }: { en?: boolean }) {
             : "Funciones, festivales, prensa y conversaciones alrededor de la película. Escribile al equipo de producción."}
         </p>
         <a className="contact-mail" href="mailto:montesjuanfrancisco@gmail.com">
-          montesjuanfrancisco@gmail.com <Icon name="arrow" />
+          montesjuanfrancisco<wbr />@gmail.com <Icon name="arrow" />
         </a>
         <div className="contact-links">
           <a
@@ -290,22 +290,79 @@ export function Contact({ en = false }: { en?: boolean }) {
     </section>
   );
 }
+function Cine({ en = false, pagina = false }: { en?: boolean; pagina?: boolean }) {
+  const T = pagina ? "h1" : "h2";
+  return (
+    <section className={pagina ? "cine cine-pagina" : "cine"} id="trailer" aria-labelledby="cine-titulo">
+      <div className="cine-head" data-reveal>
+        <span className="rotulo">{en ? "Official trailer · 2:30" : "Tráiler oficial · 2:30"}</span>
+        <T id="cine-titulo">
+          {en ? <>Enter <em>SIERRA.</em></> : <>Entrar en <em>SIERRA.</em></>}
+        </T>
+      </div>
+      <div className="cine-pantalla" data-reveal>
+        <Trailer en={en} />
+      </div>
+      {pagina && (
+        <div className="cine-pie">
+          <Link className="text-link" href={en ? "/en/synopsis" : "/sinopsis"}>
+            {en ? "About the film" : "Sobre la película"} <Icon name="arrow" />
+          </Link>
+          <Link className="text-link" href={en ? "/en/press" : "/prensa"}>
+            {en ? "Press materials" : "Material de prensa"} <Icon name="arrow" />
+          </Link>
+        </div>
+      )}
+    </section>
+  );
+}
+function Puertas({ en = false }: { en?: boolean }) {
+  const puertas: [string, string, string, string, string, number, number][] = [
+    ["/jugar", en ? "Play" : "Jugar", en ? "A story you can play." : "Una historia para jugar.",
+      en ? "Follow the filmmakers through the mountains and help Reyes’s words become a book. A browser adventure for schools and families."
+        : "Acompañá a los documentalistas por la sierra y ayudá a que las palabras de Reyes lleguen a un libro. Una aventura en el navegador, para escuelas y familias.",
+      A + "noche-cabras.webp", 1600, 900],
+    ["/tienda", en ? "Shop" : "Tienda", en ? "Take SIERRA with you." : "La sierra, puesta.",
+      en ? "Oversized tees, three books and the official poster. Shipped from San Juan across Argentina."
+        : "Remeras oversize, tres libros y el afiche oficial. Desde San Juan, a toda Argentina.",
+      "/tienda/poster-sierra.webp", 1000, 1500],
+    [en ? "/en/press" : "/prensa", en ? "Press" : "Prensa", en ? "For those who share cinema." : "Para quienes comparten el cine.",
+      en ? "The dossier, the official poster and images from the film." : "El dossier, el afiche oficial y las imágenes de la película.",
+      A + "escuela-cuadernos.webp", 1600, 844],
+    [en ? "/en/gallery" : "/galeria", en ? "Images" : "Imágenes", en ? "The film, in images." : "La película, en imágenes.",
+      en ? "Frames and moments from the shoot." : "Fotogramas y momentos del rodaje.",
+      A + "reyes-ladera.webp", 1600, 844],
+  ];
+  return (
+    <section className="puertas section" aria-labelledby="puertas-titulo">
+      <h2 id="puertas-titulo" className="rotulo" data-reveal>{en ? "Keep walking" : "Seguir el camino"}</h2>
+      <ul>
+        {puertas.map(([href, nombre, titulo, texto, img, w, h], i) => {
+          const dentro = (
+            <>
+              <span className="puerta-num">0{i + 1}</span>
+              <span className="puerta-nombre">{nombre}</span>
+              <span className="puerta-texto"><strong>{titulo}</strong> {texto}</span>
+              <Icon name="arrow" />
+              <img src={img} alt="" width={w} height={h} loading="lazy" className={h > w ? "vertical" : ""} />
+            </>
+          );
+          return (
+            <li key={href} data-reveal style={{ transitionDelay: i * 0.08 + "s" }}>
+              {href === "/jugar" ? <a href={href}>{dentro}</a> : <Link href={href}>{dentro}</Link>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
 function Home({ en = false }: { en?: boolean }) {
   const lugares = "Sierra de Elizondo · Vallecito · Valle Fértil · San Juan · Argentina · ";
   return (
     <>
       <Universo en={en} />
-      <section className="cine" id="trailer" aria-labelledby="cine-titulo">
-        <div className="cine-head" data-reveal>
-          <span className="rotulo">{en ? "Official trailer · 2:30" : "Tráiler oficial · 2:30"}</span>
-          <h2 id="cine-titulo">
-            {en ? <>Enter <em>SIERRA.</em></> : <>Entrar en <em>SIERRA.</em></>}
-          </h2>
-        </div>
-        <div className="cine-pantalla" data-reveal>
-          <Trailer en={en} />
-        </div>
-      </section>
+      <Cine en={en} />
       <div className="lugares" aria-hidden="true">
         <div className="lugares-pista">
           <span>{lugares}</span>
@@ -315,49 +372,7 @@ function Home({ en = false }: { en?: boolean }) {
       <Film en={en} />
       <People en={en} />
       <Territory en={en} />
-      <section className="game-invitation section" aria-labelledby="game-title" data-reveal>
-        <div>
-          <h2 id="game-title">
-            {en ? "A story you can play." : "Una historia para jugar."}
-          </h2>
-          <p>
-            {en
-              ? "Follow the filmmakers through the mountains and help Reyes’s words become a book. A browser adventure in Spanish, for schools and families."
-              : "Acompañá a los documentalistas por la sierra y ayudá a que las palabras de Reyes lleguen a un libro. Una aventura en el navegador, para escuelas y familias."}
-          </p>
-        </div>
-        <a className="button" href="/jugar">
-          {en ? "Play the adventure" : "Jugar la aventura"} <Icon name="arrow" />
-        </a>
-      </section>
-      <section className="store-invitation section" data-reveal>
-        <div>
-          <h2>{en ? "Take SIERRA with you." : "La sierra, puesta."}</h2>
-          <p>
-            {en
-              ? "Oversized tees, three books and the original film poster. Shipped from San Juan across Argentina."
-              : "Remeras oversize, tres libros y el afiche original de la película. Desde San Juan, a toda Argentina."}
-          </p>
-        </div>
-        <Link href="/tienda" className="button">
-          {en ? "Explore the shop" : "Explorar la tienda"} <Icon name="arrow" />
-        </Link>
-      </section>
-      <section className="press-band section" data-reveal>
-        <div>
-          <h2>
-            {en ? "For those who share cinema." : "Para quienes comparten el cine."}
-          </h2>
-          <p>
-            {en
-              ? "The dossier, the official poster and images from the film."
-              : "El dossier, el afiche oficial y las imágenes de la película."}
-          </p>
-        </div>
-        <Link className="button" href={en ? "/en/press" : "/prensa"}>
-          {en ? "Explore press materials" : "Explorar materiales"} <Icon name="arrow" />
-        </Link>
-      </section>
+      <Puertas en={en} />
       <Contact en={en} />
     </>
   );
@@ -387,12 +402,13 @@ function Press({ en = false }: { en?: boolean }) {
       </p>
       <div className="press-layout press-afiche">
         <img
+          data-reveal
           src="/prensa/SIERRA-Afiche-v09.jpg"
           alt={en ? "Official SIERRA poster" : "Afiche oficial de SIERRA"}
           width="2400"
           height="3600"
         />
-        <div>
+        <div data-reveal style={{ transitionDelay: ".15s" }}>
           <h2>{en ? "The film, on paper." : "La película, en papel."}</h2>
           <p>
             {en
@@ -473,8 +489,8 @@ function Team({ en = false }: { en?: boolean }) {
           : "Un documental de Juan F. Montes, realizado en las sierras de San Juan."}
       </p>
       <div className="credits">
-        {credits.map(([role, name]) => (
-          <div key={role}>
+        {credits.map(([role, name], i) => (
+          <div key={role} data-reveal style={{ transitionDelay: (i % 2) * 0.1 + "s" }}>
             <span>{role}</span>
             <p>{name}</p>
           </div>
@@ -522,13 +538,7 @@ export function renderRoute(path: string) {
         <People en={en} />
       </div>
     );
-  if (/trailer/.test(path))
-    return (
-      <div className="page-wrap section">
-        <h1>{en ? "Official trailer" : "Tráiler oficial"}</h1>
-        <Trailer en={en} />
-      </div>
-    );
+  if (/trailer/.test(path)) return <Cine en={en} pagina />;
   if (path === "/privacidad")
     return (
       <article className="page-wrap section legal">
